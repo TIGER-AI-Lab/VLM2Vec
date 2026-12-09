@@ -311,6 +311,7 @@ class MultimodalEvalDataCollator:
                 Omni_process_fn,
                 NVOmni_process_fn,
                 E5Omni_process_fn,
+                JinaOmni_process_fn,
                 LCOOmni_process_fn,
                 NVOMNIEMBED,
                 QWEN2_5_OMNI,
@@ -323,9 +324,11 @@ class MultimodalEvalDataCollator:
             # + process_mm_info for qwen/omni-family models.
             if self.model_args.model_backbone == E5_OMNI:
                 process_fn = E5Omni_process_fn
+            elif self.model_args.model_backbone == JINA_OMNI:
+                process_fn = JinaOmni_process_fn
             elif self.model_args.model_backbone == LCO_OMNI:
                 process_fn = LCOOmni_process_fn
-            elif self.model_args.model_backbone in {NVOMNIEMBED, QWEN2_5_OMNI, WAVE, JINA_OMNI}:
+            elif self.model_args.model_backbone in {NVOMNIEMBED, QWEN2_5_OMNI, WAVE}:
                 process_fn = NVOmni_process_fn
             else:
                 process_fn = Omni_process_fn

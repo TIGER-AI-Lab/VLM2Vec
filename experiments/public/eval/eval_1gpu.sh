@@ -64,6 +64,7 @@ parse_model_spec() {
   SPEC_POOLING="mean"
   SPEC_NORMALIZE="true"
   SPEC_AUDIO_MAX_SECONDS=""
+  SPEC_JINA_TASK=""
   SPEC_EXTRA_ARGS=""
 
   # If the 4th field is key=value, treat it as an option (no legacy checkpoint field).
@@ -81,6 +82,7 @@ parse_model_spec() {
       pooling=*) SPEC_POOLING="${opt#pooling=}" ;;
       normalize=*) SPEC_NORMALIZE="${opt#normalize=}" ;;
       audio_max_seconds=*) SPEC_AUDIO_MAX_SECONDS="${opt#audio_max_seconds=}" ;;
+      jina_task=*) SPEC_JINA_TASK="${opt#jina_task=}" ;;
       extra_args=*) SPEC_EXTRA_ARGS="${opt#extra_args=}" ;;
       "") ;;
       *) echo "WARNING: Unknown MODEL_SPECS option '$opt' in spec: $spec" ;;
@@ -103,6 +105,8 @@ MODEL_SPECS+=( "$MODEL_CACHE_DIR/omni-embed-nemotron-3b;nvomniembed;$OUTPUT_BASE
 # MODEL_SPECS+=( "Alibaba-NLP/gme-Qwen2-VL-7B-Instruct;gme;$OUTPUT_BASEDIR/gme-Qwen2-VL-7B-Instruct" )
 # MODEL_SPECS+=( "code-kunkun/LamRA-Ret;lamra;$OUTPUT_BASEDIR/LamRA-Ret" )
 # MODEL_SPECS+=( "vidore/colpali-v1.3;colpali;$OUTPUT_BASEDIR/colpali-v1.3" )
+# MODEL_SPECS+=( "jinaai/jina-embeddings-v5.1-omni-nano;jina_omni;$OUTPUT_BASEDIR/jina-embeddings-v5.1-omni-nano;pooling=last;normalize=true;audio_max_seconds=30;jina_task=retrieval" )
+# MODEL_SPECS+=( "jinaai/jina-embeddings-v5.1-omni-small;jina_omni;$OUTPUT_BASEDIR/jina-embeddings-v5.1-omni-small;pooling=last;normalize=true;audio_max_seconds=30;jina_task=retrieval" )
 
 
 # ==============================================================================
@@ -182,6 +186,9 @@ for spec in "${MODEL_SPECS[@]}"; do
     fi
     if [ -n "$SPEC_LORA" ]; then
       cmd="$cmd --lora \"$SPEC_LORA\""
+    fi
+    if [ -n "$SPEC_JINA_TASK" ]; then
+      cmd="$cmd --jina_task \"$SPEC_JINA_TASK\""
     fi
     if [ -n "$SPEC_EXTRA_ARGS" ]; then
       cmd="$cmd $SPEC_EXTRA_ARGS"
