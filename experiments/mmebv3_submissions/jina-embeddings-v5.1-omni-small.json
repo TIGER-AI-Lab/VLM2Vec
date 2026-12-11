@@ -1,0 +1,998 @@
+{
+  "metadata": {
+    "model_name": "jina-embeddings-v5.1-omni-small",
+    "model_backbone": "jina-embeddings-v5-omni",
+    "model_size": "1.559",
+    "embedding_dimension": 1024,
+    "max_length_tokens": 32768,
+    "model_release_date": null,
+    "data_source": "Self-Reported",
+    "reported_by": "Jina AI",
+    "url": "https://huggingface.co/jinaai/jina-embeddings-v5.1-omni-small",
+    "model_sha": "885eee8e57ca4c8658a890be38088dc3ced635e4",
+    "report_generated_date": "2026-12-11T18:00"
+  },
+  "metrics": {
+    "image": {
+      "A-OKVQA": {
+        "hit@1": 0.087,
+        "num_queries": 1000,
+        "num_candidates": 894
+      },
+      "CIRR": {
+        "hit@1": 0.089,
+        "num_queries": 1000,
+        "num_candidates": 2197
+      },
+      "ChartQA": {
+        "hit@1": 0.125,
+        "num_queries": 1000,
+        "num_candidates": 1601
+      },
+      "Country211": {
+        "hit@1": 0.119,
+        "num_queries": 1000,
+        "num_candidates": 211
+      },
+      "DocVQA": {
+        "hit@1": 0.326,
+        "num_queries": 1000,
+        "num_candidates": 4463
+      },
+      "EDIS": {
+        "hit@1": 0.734,
+        "num_queries": 1000,
+        "num_candidates": 3241
+      },
+      "FashionIQ": {
+        "hit@1": 0.036,
+        "num_queries": 1000,
+        "num_candidates": 5992
+      },
+      "GQA": {
+        "hit@1": 0.223,
+        "num_queries": 1000,
+        "num_candidates": 6850
+      },
+      "HatefulMemes": {
+        "hit@1": 0.531,
+        "num_queries": 1000,
+        "num_candidates": 2
+      },
+      "ImageNet-1K": {
+        "hit@1": 0.658,
+        "num_queries": 1000,
+        "num_candidates": 1000
+      },
+      "ImageNet-A": {
+        "hit@1": 0.477,
+        "num_queries": 1000,
+        "num_candidates": 1000
+      },
+      "ImageNet-R": {
+        "hit@1": 0.848,
+        "num_queries": 1000,
+        "num_candidates": 200
+      },
+      "InfographicsVQA": {
+        "hit@1": 0.089,
+        "num_queries": 1000,
+        "num_candidates": 1730
+      },
+      "MSCOCO": {
+        "hit@1": 0.446,
+        "num_queries": 1000,
+        "num_candidates": 4348
+      },
+      "MSCOCO_i2t": {
+        "hit@1": 0.647,
+        "num_queries": 1000,
+        "num_candidates": 4968
+      },
+      "MSCOCO_t2i": {
+        "hit@1": 0.698,
+        "num_queries": 1000,
+        "num_candidates": 1002
+      },
+      "N24News": {
+        "hit@1": 0.493,
+        "num_queries": 1000,
+        "num_candidates": 24
+      },
+      "NIGHTS": {
+        "hit@1": 0.66,
+        "num_queries": 1000,
+        "num_candidates": 2120
+      },
+      "OK-VQA": {
+        "hit@1": 0.154,
+        "num_queries": 1000,
+        "num_candidates": 2555
+      },
+      "OVEN": {
+        "hit@1": 0.566,
+        "num_queries": 1000,
+        "num_candidates": 5001
+      },
+      "ObjectNet": {
+        "hit@1": 0.658,
+        "num_queries": 1000,
+        "num_candidates": 113
+      },
+      "Place365": {
+        "hit@1": 0.351,
+        "num_queries": 1000,
+        "num_candidates": 365
+      },
+      "RefCOCO": {
+        "hit@1": 0.66,
+        "num_queries": 1000,
+        "num_candidates": 8416
+      },
+      "RefCOCO-Matching": {
+        "hit@1": 0.667,
+        "num_queries": 1000,
+        "num_candidates": 2566
+      },
+      "SUN397": {
+        "hit@1": 0.618,
+        "num_queries": 1000,
+        "num_candidates": 397
+      },
+      "ScienceQA": {
+        "hit@1": 0.266,
+        "num_queries": 1000,
+        "num_candidates": 736
+      },
+      "TextVQA": {
+        "hit@1": 0.301,
+        "num_queries": 1000,
+        "num_candidates": 3343
+      },
+      "VOC2007": {
+        "hit@1": 0.782,
+        "num_queries": 1000,
+        "num_candidates": 20
+      },
+      "VisDial": {
+        "hit@1": 0.527,
+        "num_queries": 1000,
+        "num_candidates": 2064
+      },
+      "Visual7W": {
+        "hit@1": 0.094,
+        "num_queries": 1000,
+        "num_candidates": 3480
+      },
+      "Visual7W-Pointing": {
+        "hit@1": 0.643,
+        "num_queries": 1000,
+        "num_candidates": 1000
+      },
+      "VisualNews_i2t": {
+        "hit@1": 0.568,
+        "num_queries": 1000,
+        "num_candidates": 19995
+      },
+      "VisualNews_t2i": {
+        "hit@1": 0.573,
+        "num_queries": 1000,
+        "num_candidates": 5000
+      },
+      "VizWiz": {
+        "hit@1": 0.37,
+        "num_queries": 1000,
+        "num_candidates": 1436
+      },
+      "WebQA": {
+        "hit@1": 0.608,
+        "num_queries": 1000,
+        "num_candidates": 2360
+      },
+      "Wiki-SS-NQ": {
+        "hit@1": 0.752,
+        "num_queries": 1000,
+        "num_candidates": 10694
+      },
+      "MCMR": {
+        "hit@1": 0.12409306980235177,
+        "num_pred": 3997,
+        "ndcg_linear@5": 0.18835069928450449
+      }
+    },
+    "video": {
+      "ActivityNetQA": {
+        "hit@1": 0.529,
+        "num_queries": 631,
+        "num_candidates": 2
+      },
+      "Breakfast": {
+        "hit@1": 0.5334872979214781,
+        "num_queries": 433,
+        "num_candidates": 10
+      },
+      "Charades-STA": {
+        "hit@1": 0.1279229711141678,
+        "num_queries": 384,
+        "num_candidates": 3840
+      },
+      "DiDeMo": {
+        "hit@1": 0.350597609561753,
+        "num_queries": 1004,
+        "num_candidates": 1004
+      },
+      "EgoSchema": {
+        "hit@1": 0.522,
+        "num_queries": 384,
+        "num_candidates": 1917
+      },
+      "HMDB51": {
+        "hit@1": 0.535,
+        "num_queries": 1000,
+        "num_candidates": 51
+      },
+      "K700": {
+        "hit@1": 0.436,
+        "num_queries": 1000,
+        "num_candidates": 700
+      },
+      "MSR-VTT": {
+        "hit@1": 0.387,
+        "num_queries": 1000,
+        "num_candidates": 1000
+      },
+      "MSVD": {
+        "hit@1": 0.6119402985074627,
+        "num_queries": 670,
+        "num_candidates": 670
+      },
+      "MVBench": {
+        "hit@1": 0.42975,
+        "num_queries": 351,
+        "num_candidates": 749
+      },
+      "MomentSeeker": {
+        "hit@1": 0.3838951310861423,
+        "num_queries": 128,
+        "num_candidates": 961
+      },
+      "NExTQA": {
+        "hit@1": 0.4771134983652499,
+        "num_queries": 3288,
+        "num_candidates": 10166
+      },
+      "QVHighlight": {
+        "hit@1": 0.3481071098799631,
+        "num_queries": 384,
+        "num_candidates": 3840
+      },
+      "SmthSmthV2": {
+        "hit@1": 0.48,
+        "num_queries": 1000,
+        "num_candidates": 18620
+      },
+      "UCF101": {
+        "hit@1": 0.852,
+        "num_queries": 1000,
+        "num_candidates": 101
+      },
+      "VATEX": {
+        "hit@1": 0.3246985261277356,
+        "num_queries": 4478,
+        "num_candidates": 4478
+      },
+      "Video-MME": {
+        "hit@1": 0.36666666666666664,
+        "num_queries": 1152,
+        "num_candidates": 4003
+      },
+      "YouCook2": {
+        "hit@1": 0.1437558980811576,
+        "num_queries": 3179,
+        "num_candidates": 3179
+      }
+    },
+    "visdoc": {
+      "MMLongBench-doc": {
+        "ndcg_linear@5": 0.4851464215018965,
+        "num_queries": 838,
+        "num_corpus": 6492
+      },
+      "MMLongBench-page-fixed": {
+        "ndcg_linear@5": 0.4700686028276707,
+        "num_queries": 838,
+        "num_corpus": 6492
+      },
+      "ViDoRe_arxivqa": {
+        "ndcg_linear@5": 0.7307746184725032,
+        "num_queries": 500,
+        "num_corpus": 500
+      },
+      "ViDoRe_biomedical_lectures_v2": {
+        "ndcg_linear@5": 0.5766226596831775,
+        "num_queries": 160,
+        "num_corpus": 1016
+      },
+      "ViDoRe_biomedical_lectures_v2_multilingual": {
+        "ndcg_linear@5": 0.557544728878548,
+        "num_queries": 640,
+        "num_corpus": 1016
+      },
+      "ViDoRe_docvqa": {
+        "ndcg_linear@5": 0.489407994404724,
+        "num_queries": 451,
+        "num_corpus": 500
+      },
+      "ViDoRe_economics_reports_v2": {
+        "ndcg_linear@5": 0.5751131846527222,
+        "num_queries": 58,
+        "num_corpus": 452
+      },
+      "ViDoRe_economics_reports_v2_multilingual": {
+        "ndcg_linear@5": 0.5341006943704224,
+        "num_queries": 232,
+        "num_corpus": 452
+      },
+      "ViDoRe_esg_reports_human_labeled_v2": {
+        "ndcg_linear@5": 0.5408907269766242,
+        "num_queries": 52,
+        "num_corpus": 1538
+      },
+      "ViDoRe_esg_reports_v2": {
+        "ndcg_linear@5": 0.5240188385900839,
+        "num_queries": 57,
+        "num_corpus": 1538
+      },
+      "ViDoRe_esg_reports_v2_multilingual": {
+        "ndcg_linear@5": 0.5305551341129866,
+        "num_queries": 228,
+        "num_corpus": 1538
+      },
+      "ViDoRe_infovqa": {
+        "ndcg_linear@5": 0.8525858759173419,
+        "num_queries": 494,
+        "num_corpus": 500
+      },
+      "ViDoRe_shiftproject": {
+        "ndcg_linear@5": 0.7226471636215395,
+        "num_queries": 100,
+        "num_corpus": 999
+      },
+      "ViDoRe_syntheticDocQA_artificial_intelligence": {
+        "ndcg_linear@5": 0.9519532752865137,
+        "num_queries": 100,
+        "num_corpus": 968
+      },
+      "ViDoRe_syntheticDocQA_energy": {
+        "ndcg_linear@5": 0.9028800363641782,
+        "num_queries": 100,
+        "num_corpus": 975
+      },
+      "ViDoRe_syntheticDocQA_government_reports": {
+        "ndcg_linear@5": 0.9142937317447924,
+        "num_queries": 100,
+        "num_corpus": 972
+      },
+      "ViDoRe_syntheticDocQA_healthcare_industry": {
+        "ndcg_linear@5": 0.9431404429026204,
+        "num_queries": 100,
+        "num_corpus": 963
+      },
+      "ViDoRe_tabfquad": {
+        "ndcg_linear@5": 0.9242717573702454,
+        "num_queries": 280,
+        "num_corpus": 70
+      },
+      "ViDoRe_tatdqa": {
+        "ndcg_linear@5": 0.5781865514176127,
+        "num_queries": 1646,
+        "num_corpus": 271
+      },
+      "ViDoSeek-doc": {
+        "ndcg_linear@5": 0.8262450231377536,
+        "num_queries": 1142,
+        "num_corpus": 5349
+      },
+      "ViDoSeek-page-fixed": {
+        "ndcg_linear@5": 0.7894480198972986,
+        "num_queries": 1142,
+        "num_corpus": 5349
+      },
+      "VisRAG_ArxivQA": {
+        "ndcg_linear@5": 0.7228398328729089,
+        "num_queries": 816,
+        "num_corpus": 8066
+      },
+      "VisRAG_ChartQA": {
+        "ndcg_linear@5": 0.7795086403208971,
+        "num_queries": 63,
+        "num_corpus": 500
+      },
+      "VisRAG_InfoVQA": {
+        "ndcg_linear@5": 0.884893109448703,
+        "num_queries": 718,
+        "num_corpus": 459
+      },
+      "VisRAG_MP-DocVQA": {
+        "ndcg_linear@5": 0.8342236421110798,
+        "num_queries": 591,
+        "num_corpus": 741
+      },
+      "VisRAG_PlotQA": {
+        "ndcg_linear@5": 0.6823252857467937,
+        "num_queries": 863,
+        "num_corpus": 9593
+      },
+      "VisRAG_SlideVQA": {
+        "ndcg_linear@5": 0.9304377884351678,
+        "num_queries": 556,
+        "num_corpus": 1284
+      }
+    },
+    "audio": {
+      "AVE": {
+        "hit@1": 0.09701492537313433,
+        "num_queries": 402,
+        "num_candidates": 402
+      },
+      "CREMA-D": {
+        "hit@1": 0.35474334856221446,
+        "num_queries": 7442,
+        "num_candidates": 6
+      },
+      "Clotho": {
+        "hit@1": 0.14870813397129187,
+        "num_queries": 5225,
+        "num_candidates": 1045
+      },
+      "ESC-50": {
+        "hit@1": 0.7585,
+        "num_queries": 2000,
+        "num_candidates": 50
+      },
+      "NSynth": {
+        "hit@1": 0.229,
+        "num_queries": 1000,
+        "num_candidates": 10
+      },
+      "SoundDescs": {
+        "hit@1": 0.141,
+        "num_queries": 32,
+        "num_candidates": 32
+      },
+      "SpeechCOCO": {
+        "hit@1": 0.234,
+        "num_queries": 1000,
+        "num_candidates": 10000
+      },
+      "SpeechCommands": {
+        "hit@1": 0.922,
+        "num_queries": 1000,
+        "num_candidates": 36
+      },
+      "TUTSound": {
+        "hit@1": 0.48710166919575115,
+        "num_queries": 659,
+        "num_candidates": 1859
+      },
+      "TUTSound(hard)": {
+        "hit@1": 0.03945371775417299,
+        "num_queries": 659,
+        "num_candidates": 1859
+      },
+      "UrbanSound8K": {
+        "hit@1": 0.6519748139668002,
+        "num_queries": 1747,
+        "num_candidates": 10
+      }
+    },
+    "text": {
+      "2wikimqa": {
+        "hit@1": 0.5333333333333333,
+        "num_pred": 300,
+        "ndcg_linear@5": 0.5822965801215814
+      },
+      "Audience-v1": {
+        "hit@1": 0.41904761904761906,
+        "num_pred": 210,
+        "ndcg_linear@5": 0.44958007290287066
+      },
+      "Bioinformatics": {
+        "hit@1": 0.2597402597402597,
+        "num_pred": 77,
+        "ndcg_linear@5": 0.35220272745352516
+      },
+      "Biology": {
+        "hit@1": 0.21359223300970873,
+        "num_pred": 103,
+        "ndcg_linear@5": 0.18077803037999135
+      },
+      "Books": {
+        "hit@1": 0.48944444444444446,
+        "num_pred": 1800,
+        "ndcg_linear@5": 0.6288770217715685
+      },
+      "Clarity-v1": {
+        "hit@1": 0.7700348432055749,
+        "num_pred": 287,
+        "ndcg_linear@5": 0.682669741563486
+      },
+      "Format-v1": {
+        "hit@1": 0.6066666666666667,
+        "num_pred": 300,
+        "ndcg_linear@5": 0.5914788977772385
+      },
+      "IIYi-Clinical": {
+        "hit@1": 0.1937984496124031,
+        "num_pred": 129,
+        "ndcg_linear@5": 0.18932104344480688
+      },
+      "Language-v1": {
+        "hit@1": 0.715,
+        "num_pred": 200,
+        "ndcg_linear@5": 0.7983589431103718
+      },
+      "Legal Document": {
+        "hit@1": 0.5161111111111111,
+        "num_pred": 1800,
+        "ndcg_linear@5": 0.6378285420220812
+      },
+      "Length-v1": {
+        "hit@1": 0.8033333333333333,
+        "num_pred": 300,
+        "ndcg_linear@5": 0.7558569451970355
+      },
+      "MedQA-Diag": {
+        "hit@1": 0.0847457627118644,
+        "num_pred": 118,
+        "ndcg_linear@5": 0.08018948077907949
+      },
+      "MedXpertQA-Exam": {
+        "hit@1": 0.05154639175257732,
+        "num_pred": 97,
+        "ndcg_linear@5": 0.05142017666340263
+      },
+      "Medical Case": {
+        "hit@1": 0.435,
+        "num_pred": 1800,
+        "ndcg_linear@5": 0.5956845432201499
+      },
+      "Medical-Sciences": {
+        "hit@1": 0.3181818181818182,
+        "num_pred": 88,
+        "ndcg_linear@5": 0.38245917305240057
+      },
+      "Movies": {
+        "hit@1": 0.5327777777777778,
+        "num_pred": 1800,
+        "ndcg_linear@5": 0.6740164852861971
+      },
+      "NanoArguAna": {
+        "hit@1": 0.3,
+        "num_pred": 50,
+        "ndcg_linear@5": 0.5780576163146816
+      },
+      "NanoClimateFEVER": {
+        "hit@1": 0.4,
+        "num_pred": 50,
+        "ndcg_linear@5": 0.37761399801637496
+      },
+      "NanoDBPedia": {
+        "hit@1": 0.86,
+        "num_pred": 50,
+        "ndcg_linear@5": 0.7157789311875621
+      },
+      "NanoFEVER": {
+        "hit@1": 0.92,
+        "num_pred": 50,
+        "ndcg_linear@5": 0.9406909333021103
+      },
+      "NanoFiQA2018": {
+        "hit@1": 0.68,
+        "num_pred": 50,
+        "ndcg_linear@5": 0.629273991174382
+      },
+      "NanoHotpotQA": {
+        "hit@1": 0.86,
+        "num_pred": 50,
+        "ndcg_linear@5": 0.8354076256224193
+      },
+      "NanoMSMARCO": {
+        "hit@1": 0.44,
+        "num_pred": 50,
+        "ndcg_linear@5": 0.6182584024352572
+      },
+      "NanoNFCorpus": {
+        "hit@1": 0.48,
+        "num_pred": 50,
+        "ndcg_linear@5": 0.4280459893630718
+      },
+      "NanoNQ": {
+        "hit@1": 0.6,
+        "num_pred": 50,
+        "ndcg_linear@5": 0.716631168920209
+      },
+      "NanoQuoraRetrieval": {
+        "hit@1": 0.94,
+        "num_pred": 50,
+        "ndcg_linear@5": 0.960066827769584
+      },
+      "NanoSCIDOCS": {
+        "hit@1": 0.58,
+        "num_pred": 50,
+        "ndcg_linear@5": 0.41663078735742404
+      },
+      "NanoSciFact": {
+        "hit@1": 0.72,
+        "num_pred": 50,
+        "ndcg_linear@5": 0.7956754208998666
+      },
+      "NanoTouche2020": {
+        "hit@1": 0.5918367346938775,
+        "num_pred": 49,
+        "ndcg_linear@5": 0.622463364316848
+      },
+      "PMC-Clinical": {
+        "hit@1": 0.15789473684210525,
+        "num_pred": 114,
+        "ndcg_linear@5": 0.18360290439690194
+      },
+      "PMC-Treatment": {
+        "hit@1": 0.35333333333333333,
+        "num_pred": 150,
+        "ndcg_linear@5": 0.32315305155859947
+      },
+      "People": {
+        "hit@1": 0.5822222222222222,
+        "num_pred": 1800,
+        "ndcg_linear@5": 0.7159844803746857
+      },
+      "Source-v1": {
+        "hit@1": 0.7166666666666667,
+        "num_pred": 300,
+        "ndcg_linear@5": 0.6668685153251587
+      },
+      "aops": {
+        "hit@1": 0.009009009009009009,
+        "num_pred": 111,
+        "ndcg_linear@5": 0.024245405799069232
+      },
+      "biology": {
+        "hit@1": 0.21359223300970873,
+        "num_pred": 103,
+        "ndcg_linear@5": 0.17835520557933304
+      },
+      "core17-instructions": {
+        "hit@1": 0.5,
+        "num_pred": 20,
+        "ndcg_linear@5": 0.4647820996763799
+      },
+      "earth_science": {
+        "hit@1": 0.29310344827586204,
+        "num_pred": 116,
+        "ndcg_linear@5": 0.28237359103557996
+      },
+      "economics": {
+        "hit@1": 0.11650485436893204,
+        "num_pred": 103,
+        "ndcg_linear@5": 0.15586111072389866
+      },
+      "leetcode": {
+        "hit@1": 0.0,
+        "num_pred": 142,
+        "ndcg_linear@5": 0.1639978813587202
+      },
+      "narrativeqa": {
+        "hit@1": 0.23313235716336492,
+        "num_pred": 10449,
+        "ndcg_linear@5": 0.28575506421738694
+      },
+      "needle": {
+        "hit@1": 0.1,
+        "num_pred": 400,
+        "ndcg_linear@5": 0.1728881046016382
+      },
+      "news21-instructions": {
+        "hit@1": 0.84375,
+        "num_pred": 32,
+        "ndcg_linear@5": 0.4999756657145654
+      },
+      "passkey": {
+        "hit@1": 0.12,
+        "num_pred": 400,
+        "ndcg_linear@5": 0.2707826094655019
+      },
+      "pony": {
+        "hit@1": 0.09821428571428571,
+        "num_pred": 112,
+        "ndcg_linear@5": 0.08125351139529169
+      },
+      "psychology": {
+        "hit@1": 0.19801980198019803,
+        "num_pred": 101,
+        "ndcg_linear@5": 0.2161203394851399
+      },
+      "qmsum": {
+        "hit@1": 0.14341846758349705,
+        "num_pred": 1527,
+        "ndcg_linear@5": 0.23677494253245038
+      },
+      "robotics": {
+        "hit@1": 0.10891089108910891,
+        "num_pred": 101,
+        "ndcg_linear@5": 0.1210387602971659
+      },
+      "robust04-instructions": {
+        "hit@1": 0.6153846153846154,
+        "num_pred": 52,
+        "ndcg_linear@5": 0.49430173681219086
+      },
+      "stackoverflow": {
+        "hit@1": 0.10256410256410256,
+        "num_pred": 117,
+        "ndcg_linear@5": 0.12100456035142777
+      },
+      "summ_screen_fd": {
+        "hit@1": 0.6101190476190477,
+        "num_pred": 336,
+        "ndcg_linear@5": 0.7343876395084614
+      },
+      "sustainable_living": {
+        "hit@1": 0.10185185185185185,
+        "num_pred": 108,
+        "ndcg_linear@5": 0.13048239772500814
+      },
+      "theoremqa_questions": {
+        "hit@1": 0.030927835051546393,
+        "num_pred": 194,
+        "ndcg_linear@5": 0.1362014789790396
+      },
+      "theoremqa_theorems": {
+        "hit@1": 0.11842105263157894,
+        "num_pred": 76,
+        "ndcg_linear@5": 0.14081864110866138
+      }
+    },
+    "tool": {
+      "apibank": {
+        "hit@1": 0.25742574257425743,
+        "num_queries": 101,
+        "num_candidates": 37292
+      },
+      "apigen": {
+        "hit@1": 0.469,
+        "num_queries": 1000,
+        "num_candidates": 37292
+      },
+      "appbench": {
+        "hit@1": 0.90625,
+        "num_queries": 32,
+        "num_candidates": 3367
+      },
+      "autotools-food": {
+        "hit@1": 0.36363636363636365,
+        "num_queries": 22,
+        "num_candidates": 37292
+      },
+      "autotools-music": {
+        "hit@1": 0.34375,
+        "num_queries": 32,
+        "num_candidates": 37292
+      },
+      "autotools-weather": {
+        "hit@1": 0.18181818181818182,
+        "num_queries": 11,
+        "num_candidates": 37292
+      },
+      "craft-math-algebra": {
+        "hit@1": 0.4785714285714286,
+        "num_queries": 280,
+        "num_candidates": 3794
+      },
+      "craft-tabmwp": {
+        "hit@1": 0.08620689655172414,
+        "num_queries": 174,
+        "num_candidates": 3794
+      },
+      "craft-vqa": {
+        "hit@1": 0.21,
+        "num_queries": 200,
+        "num_candidates": 3794
+      },
+      "gorilla-huggingface": {
+        "hit@1": 0.236,
+        "num_queries": 500,
+        "num_candidates": 3794
+      },
+      "gorilla-pytorch": {
+        "hit@1": 0.11627906976744186,
+        "num_queries": 43,
+        "num_candidates": 3794
+      },
+      "gorilla-tensor": {
+        "hit@1": 0.05454545454545454,
+        "num_queries": 55,
+        "num_candidates": 3794
+      },
+      "gpt4tools": {
+        "hit@1": 0.5,
+        "num_queries": 32,
+        "num_candidates": 3367
+      },
+      "gta": {
+        "hit@1": 0.07142857142857142,
+        "num_queries": 14,
+        "num_candidates": 3367
+      },
+      "metatool": {
+        "hit@1": 0.39,
+        "num_queries": 200,
+        "num_candidates": 3367
+      },
+      "mnms": {
+        "hit@1": 0.36363636363636365,
+        "num_queries": 33,
+        "num_candidates": 37292
+      },
+      "restgpt-spotify": {
+        "hit@1": 0.3,
+        "num_queries": 40,
+        "num_candidates": 37292
+      },
+      "restgpt-tmdb": {
+        "hit@1": 0.3333333333333333,
+        "num_queries": 54,
+        "num_candidates": 37292
+      },
+      "reversechain": {
+        "hit@1": 0.31,
+        "num_queries": 200,
+        "num_candidates": 37292
+      },
+      "rotbench": {
+        "hit@1": 0.034545454545454546,
+        "num_queries": 550,
+        "num_candidates": 37292
+      },
+      "t-eval-dialog": {
+        "hit@1": 0.06,
+        "num_queries": 50,
+        "num_candidates": 37292
+      },
+      "t-eval-step": {
+        "hit@1": 0.22,
+        "num_queries": 50,
+        "num_candidates": 37292
+      },
+      "taskbench-daily": {
+        "hit@1": 0.575,
+        "num_queries": 40,
+        "num_candidates": 37292
+      },
+      "taskbench-huggingface": {
+        "hit@1": 0.43478260869565216,
+        "num_queries": 23,
+        "num_candidates": 3367
+      },
+      "taskbench-multimedia": {
+        "hit@1": 0.725,
+        "num_queries": 40,
+        "num_candidates": 3367
+      },
+      "tool-be-honest": {
+        "hit@1": 0.5285714285714286,
+        "num_queries": 350,
+        "num_candidates": 3367
+      },
+      "toolace": {
+        "hit@1": 0.526,
+        "num_queries": 1000,
+        "num_candidates": 37292
+      },
+      "toolalpaca": {
+        "hit@1": 0.5212765957446809,
+        "num_queries": 94,
+        "num_candidates": 3367
+      },
+      "toolbench": {
+        "hit@1": 0.41,
+        "num_queries": 1100,
+        "num_candidates": 37292
+      },
+      "toolbench-sam": {
+        "hit@1": 0.050761421319796954,
+        "num_queries": 197,
+        "num_candidates": 3367
+      },
+      "toolemu": {
+        "hit@1": 0.15789473684210525,
+        "num_queries": 38,
+        "num_candidates": 37292
+      },
+      "tooleyes": {
+        "hit@1": 0.11578947368421053,
+        "num_queries": 95,
+        "num_candidates": 37292
+      },
+      "toolink": {
+        "hit@1": 0.5130784708249497,
+        "num_queries": 497,
+        "num_candidates": 3794
+      },
+      "toollens": {
+        "hit@1": 0.12420382165605096,
+        "num_queries": 314,
+        "num_candidates": 37292
+      },
+      "ultratool": {
+        "hit@1": 0.472,
+        "num_queries": 500,
+        "num_candidates": 37292
+      }
+    },
+    "gui": {
+      "GAE-GUIAct_q2s": {
+        "hit@1": 0.2912982782689623,
+        "num_queries": 2149,
+        "num_candidates": 21483
+      },
+      "GAE-GUIAct_q2t": {
+        "hit@1": 0.35563380281690143,
+        "num_queries": 568,
+        "num_candidates": 2840
+      },
+      "GAE-GUIAct_s2s": {
+        "hit@1": 0.37598883201489064,
+        "num_queries": 2149,
+        "num_candidates": 21483
+      },
+      "GAE-GUIAct_t2s": {
+        "hit@1": 0.17170777105630525,
+        "num_queries": 2149,
+        "num_candidates": 21483
+      },
+      "GAE-Mind2Web_q2s": {
+        "hit@1": 0.4392523364485981,
+        "num_queries": 321,
+        "num_candidates": 3207
+      },
+      "GAE-Mind2Web_q2t": {
+        "hit@1": 0.31620553359683795,
+        "num_queries": 253,
+        "num_candidates": 1261
+      },
+      "GAE-Mind2Web_s2s": {
+        "hit@1": 0.3426791277258567,
+        "num_queries": 321,
+        "num_candidates": 3207
+      },
+      "GAE-Mind2Web_t2s": {
+        "hit@1": 0.17757009345794392,
+        "num_queries": 321,
+        "num_candidates": 3207
+      }
+    },
+    "memory": {
+      "DeepPlanning": {
+        "hit@1": 0.30833333333333335,
+        "num_queries": 120,
+        "num_candidates": 19839
+      },
+      "KnowMeBench": {
+        "hit@1": 0.4256217738151103,
+        "num_queries": 2162,
+        "num_candidates": 27062
+      },
+      "PeerQA": {
+        "hit@1": 0.18382352941176472,
+        "num_queries": 136,
+        "num_candidates": 18593
+      },
+      "REALTALK": {
+        "hit@1": 0.2960235640648012,
+        "num_queries": 679,
+        "num_candidates": 8944
+      }
+    }
+  }
+}

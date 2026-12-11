@@ -53,6 +53,7 @@ class ModelArguments:
     wave_use_beats: bool = field(default=False, metadata={"help": "Enable WAVE BEATs branch"})
     wave_beats_path: str = field(default=None, metadata={"help": "Path to BEATs checkpoint required by WAVE when wave_use_beats=true"})
     wave_beats_only: bool = field(default=False, metadata={"help": "Use BEATs-only audio branch in WAVE"})
+    jina_task: str = field(default="retrieval", metadata={"help": "Task adapter for jina_omni backbone: retrieval | text-matching | clustering | classification"})
 
 
 @dataclass
