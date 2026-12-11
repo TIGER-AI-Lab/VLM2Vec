@@ -10,7 +10,7 @@
     "reported_by": "Jina AI",
     "url": "https://huggingface.co/jinaai/jina-embeddings-v5.1-omni-small",
     "model_sha": "885eee8e57ca4c8658a890be38088dc3ced635e4",
-    "report_generated_date": "2026-12-09T21:30:00.000000"
+    "report_generated_date": "2026-12-11T18:00"
   },
   "metrics": {
     "image": {
@@ -194,7 +194,11 @@
         "num_queries": 1000,
         "num_candidates": 10694
       },
-      "MCMR": "DIR_N/A"
+      "MCMR": {
+        "hit@1": 0.12409306980235177,
+        "num_pred": 3997,
+        "ndcg_linear@5": 0.18835069928450449
+      }
     },
     "video": {
       "ActivityNetQA": {
@@ -483,59 +487,271 @@
       }
     },
     "text": {
-      "2wikimqa": 0.5333333333333333,
-      "Audience-v1": 0.41904761904761906,
-      "Bioinformatics": 0.2597402597402597,
-      "Biology": 0.22330097087378642,
-      "Books": 0.4872222222222222,
-      "Clarity-v1": 0.7700348432055749,
-      "Format-v1": 0.6066666666666667,
-      "IIYi-Clinical": 0.1937984496124031,
-      "Language-v1": 0.715,
-      "Legal Document": 0.5138888888888888,
-      "Length-v1": 0.8033333333333333,
-      "MedQA-Diag": 0.0847457627118644,
-      "MedXpertQA-Exam": 0.061855670103092786,
-      "Medical Case": 0.44722222222222224,
-      "Medical-Sciences": 0.3181818181818182,
-      "Movies": 0.5327777777777778,
-      "NanoArguAna": 0.3,
-      "NanoClimateFEVER": 0.4,
-      "NanoDBPedia": 0.86,
-      "NanoFEVER": 0.92,
-      "NanoFiQA2018": 0.68,
-      "NanoHotpotQA": 0.86,
-      "NanoMSMARCO": 0.44,
-      "NanoNFCorpus": 0.48,
-      "NanoNQ": 0.6,
-      "NanoQuoraRetrieval": 0.94,
-      "NanoSCIDOCS": 0.58,
-      "NanoSciFact": 0.72,
-      "NanoTouche2020": 0.5918367346938775,
-      "PMC-Clinical": 0.15789473684210525,
-      "PMC-Treatment": 0.34,
-      "People": 0.5844444444444444,
-      "Source-v1": 0.7166666666666667,
-      "aops": 0.009009009009009009,
-      "biology": 0.22330097087378642,
-      "core17-instructions": 0.65,
-      "earth_science": 0.28448275862068967,
-      "economics": 0.11650485436893204,
-      "leetcode": 0.02112676056338028,
-      "narrativeqa": 0.23322806010144512,
-      "needle": 0.1025,
-      "news21-instructions": 0.84375,
-      "passkey": 0.12,
-      "pony": 0.08928571428571429,
-      "psychology": 0.19801980198019803,
-      "qmsum": 0.14341846758349705,
-      "robotics": 0.1188118811881188,
-      "robust04-instructions": 0.6538461538461539,
-      "stackoverflow": 0.10256410256410256,
-      "summ_screen_fd": 0.6101190476190477,
-      "sustainable_living": 0.1111111111111111,
-      "theoremqa_questions": 0.041237113402061855,
-      "theoremqa_theorems": 0.11842105263157894
+      "2wikimqa": {
+        "hit@1": 0.5333333333333333,
+        "num_pred": 300,
+        "ndcg_linear@5": 0.5822965801215814
+      },
+      "Audience-v1": {
+        "hit@1": 0.41904761904761906,
+        "num_pred": 210,
+        "ndcg_linear@5": 0.44958007290287066
+      },
+      "Bioinformatics": {
+        "hit@1": 0.2597402597402597,
+        "num_pred": 77,
+        "ndcg_linear@5": 0.35220272745352516
+      },
+      "Biology": {
+        "hit@1": 0.21359223300970873,
+        "num_pred": 103,
+        "ndcg_linear@5": 0.18077803037999135
+      },
+      "Books": {
+        "hit@1": 0.48944444444444446,
+        "num_pred": 1800,
+        "ndcg_linear@5": 0.6288770217715685
+      },
+      "Clarity-v1": {
+        "hit@1": 0.7700348432055749,
+        "num_pred": 287,
+        "ndcg_linear@5": 0.682669741563486
+      },
+      "Format-v1": {
+        "hit@1": 0.6066666666666667,
+        "num_pred": 300,
+        "ndcg_linear@5": 0.5914788977772385
+      },
+      "IIYi-Clinical": {
+        "hit@1": 0.1937984496124031,
+        "num_pred": 129,
+        "ndcg_linear@5": 0.18932104344480688
+      },
+      "Language-v1": {
+        "hit@1": 0.715,
+        "num_pred": 200,
+        "ndcg_linear@5": 0.7983589431103718
+      },
+      "Legal Document": {
+        "hit@1": 0.5161111111111111,
+        "num_pred": 1800,
+        "ndcg_linear@5": 0.6378285420220812
+      },
+      "Length-v1": {
+        "hit@1": 0.8033333333333333,
+        "num_pred": 300,
+        "ndcg_linear@5": 0.7558569451970355
+      },
+      "MedQA-Diag": {
+        "hit@1": 0.0847457627118644,
+        "num_pred": 118,
+        "ndcg_linear@5": 0.08018948077907949
+      },
+      "MedXpertQA-Exam": {
+        "hit@1": 0.05154639175257732,
+        "num_pred": 97,
+        "ndcg_linear@5": 0.05142017666340263
+      },
+      "Medical Case": {
+        "hit@1": 0.435,
+        "num_pred": 1800,
+        "ndcg_linear@5": 0.5956845432201499
+      },
+      "Medical-Sciences": {
+        "hit@1": 0.3181818181818182,
+        "num_pred": 88,
+        "ndcg_linear@5": 0.38245917305240057
+      },
+      "Movies": {
+        "hit@1": 0.5327777777777778,
+        "num_pred": 1800,
+        "ndcg_linear@5": 0.6740164852861971
+      },
+      "NanoArguAna": {
+        "hit@1": 0.3,
+        "num_pred": 50,
+        "ndcg_linear@5": 0.5780576163146816
+      },
+      "NanoClimateFEVER": {
+        "hit@1": 0.4,
+        "num_pred": 50,
+        "ndcg_linear@5": 0.37761399801637496
+      },
+      "NanoDBPedia": {
+        "hit@1": 0.86,
+        "num_pred": 50,
+        "ndcg_linear@5": 0.7157789311875621
+      },
+      "NanoFEVER": {
+        "hit@1": 0.92,
+        "num_pred": 50,
+        "ndcg_linear@5": 0.9406909333021103
+      },
+      "NanoFiQA2018": {
+        "hit@1": 0.68,
+        "num_pred": 50,
+        "ndcg_linear@5": 0.629273991174382
+      },
+      "NanoHotpotQA": {
+        "hit@1": 0.86,
+        "num_pred": 50,
+        "ndcg_linear@5": 0.8354076256224193
+      },
+      "NanoMSMARCO": {
+        "hit@1": 0.44,
+        "num_pred": 50,
+        "ndcg_linear@5": 0.6182584024352572
+      },
+      "NanoNFCorpus": {
+        "hit@1": 0.48,
+        "num_pred": 50,
+        "ndcg_linear@5": 0.4280459893630718
+      },
+      "NanoNQ": {
+        "hit@1": 0.6,
+        "num_pred": 50,
+        "ndcg_linear@5": 0.716631168920209
+      },
+      "NanoQuoraRetrieval": {
+        "hit@1": 0.94,
+        "num_pred": 50,
+        "ndcg_linear@5": 0.960066827769584
+      },
+      "NanoSCIDOCS": {
+        "hit@1": 0.58,
+        "num_pred": 50,
+        "ndcg_linear@5": 0.41663078735742404
+      },
+      "NanoSciFact": {
+        "hit@1": 0.72,
+        "num_pred": 50,
+        "ndcg_linear@5": 0.7956754208998666
+      },
+      "NanoTouche2020": {
+        "hit@1": 0.5918367346938775,
+        "num_pred": 49,
+        "ndcg_linear@5": 0.622463364316848
+      },
+      "PMC-Clinical": {
+        "hit@1": 0.15789473684210525,
+        "num_pred": 114,
+        "ndcg_linear@5": 0.18360290439690194
+      },
+      "PMC-Treatment": {
+        "hit@1": 0.35333333333333333,
+        "num_pred": 150,
+        "ndcg_linear@5": 0.32315305155859947
+      },
+      "People": {
+        "hit@1": 0.5822222222222222,
+        "num_pred": 1800,
+        "ndcg_linear@5": 0.7159844803746857
+      },
+      "Source-v1": {
+        "hit@1": 0.7166666666666667,
+        "num_pred": 300,
+        "ndcg_linear@5": 0.6668685153251587
+      },
+      "aops": {
+        "hit@1": 0.009009009009009009,
+        "num_pred": 111,
+        "ndcg_linear@5": 0.024245405799069232
+      },
+      "biology": {
+        "hit@1": 0.21359223300970873,
+        "num_pred": 103,
+        "ndcg_linear@5": 0.17835520557933304
+      },
+      "core17-instructions": {
+        "hit@1": 0.5,
+        "num_pred": 20,
+        "ndcg_linear@5": 0.4647820996763799
+      },
+      "earth_science": {
+        "hit@1": 0.29310344827586204,
+        "num_pred": 116,
+        "ndcg_linear@5": 0.28237359103557996
+      },
+      "economics": {
+        "hit@1": 0.11650485436893204,
+        "num_pred": 103,
+        "ndcg_linear@5": 0.15586111072389866
+      },
+      "leetcode": {
+        "hit@1": 0.0,
+        "num_pred": 142,
+        "ndcg_linear@5": 0.1639978813587202
+      },
+      "narrativeqa": {
+        "hit@1": 0.23313235716336492,
+        "num_pred": 10449,
+        "ndcg_linear@5": 0.28575506421738694
+      },
+      "needle": {
+        "hit@1": 0.1,
+        "num_pred": 400,
+        "ndcg_linear@5": 0.1728881046016382
+      },
+      "news21-instructions": {
+        "hit@1": 0.84375,
+        "num_pred": 32,
+        "ndcg_linear@5": 0.4999756657145654
+      },
+      "passkey": {
+        "hit@1": 0.12,
+        "num_pred": 400,
+        "ndcg_linear@5": 0.2707826094655019
+      },
+      "pony": {
+        "hit@1": 0.09821428571428571,
+        "num_pred": 112,
+        "ndcg_linear@5": 0.08125351139529169
+      },
+      "psychology": {
+        "hit@1": 0.19801980198019803,
+        "num_pred": 101,
+        "ndcg_linear@5": 0.2161203394851399
+      },
+      "qmsum": {
+        "hit@1": 0.14341846758349705,
+        "num_pred": 1527,
+        "ndcg_linear@5": 0.23677494253245038
+      },
+      "robotics": {
+        "hit@1": 0.10891089108910891,
+        "num_pred": 101,
+        "ndcg_linear@5": 0.1210387602971659
+      },
+      "robust04-instructions": {
+        "hit@1": 0.6153846153846154,
+        "num_pred": 52,
+        "ndcg_linear@5": 0.49430173681219086
+      },
+      "stackoverflow": {
+        "hit@1": 0.10256410256410256,
+        "num_pred": 117,
+        "ndcg_linear@5": 0.12100456035142777
+      },
+      "summ_screen_fd": {
+        "hit@1": 0.6101190476190477,
+        "num_pred": 336,
+        "ndcg_linear@5": 0.7343876395084614
+      },
+      "sustainable_living": {
+        "hit@1": 0.10185185185185185,
+        "num_pred": 108,
+        "ndcg_linear@5": 0.13048239772500814
+      },
+      "theoremqa_questions": {
+        "hit@1": 0.030927835051546393,
+        "num_pred": 194,
+        "ndcg_linear@5": 0.1362014789790396
+      },
+      "theoremqa_theorems": {
+        "hit@1": 0.11842105263157894,
+        "num_pred": 76,
+        "ndcg_linear@5": 0.14081864110866138
+      }
     },
     "tool": {
       "apibank": {
