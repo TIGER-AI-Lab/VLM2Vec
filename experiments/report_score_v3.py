@@ -51,21 +51,35 @@ EXAMPLES = [
 
 EXPERIMENTS = [
     {
-        "path": ...,
+        "path": "exps/vlm2vec/jina-embeddings-v5.1-omni-nano-retrieval",
         "metadata": {
-            "model_name": ..., # * Mandatory Field
-            "model_backbone": ...,
-            "model_size": ...,
-            "embedding_dimension": ...,
-            "max_length_tokens": ...,
-            "model_release_date": ...,
+            "model_name": "jina-embeddings-v5.1-omni-nano",
+            "model_backbone": "jina-embeddings-v5-omni",
+            "model_size": "0.948",
+            "embedding_dimension": 768,
+            "max_length_tokens": 8192,
+            "model_release_date": "2026-12-18",
             "data_source": "Self-Reported",
-            "reported_by": ...,          # credit name shown in the "Reported By" column, should be institution/company name, or a preferred name if you are an independent researcher. e.g., "Google DeepMind", "Anthropic", "University of Waterloo", or a personal name; falls back to data_source if empty
-            "url": ..., 
-            "contact": ...,
-        }
+            "reported_by": "Jina AI",
+            "url": "https://huggingface.co/jinaai/jina-embeddings-v5.1-omni-nano",
+            "model_sha": "d4ea020f8eaca377ed65d19adb3b97f634bcc48e",
+        },
     },
-    ...
+    {
+        "path": "exps/vlm2vec/jina-embeddings-v5.1-omni-small-retrieval",
+        "metadata": {
+            "model_name": "jina-embeddings-v5.1-omni-small",
+            "model_backbone": "jina-embeddings-v5-omni",
+            "model_size": "1.559",
+            "embedding_dimension": 1024,
+            "max_length_tokens": 32768,
+            "model_release_date": "2026-12-18",
+            "data_source": "Self-Reported",
+            "reported_by": "Jina AI",
+            "url": "https://huggingface.co/jinaai/jina-embeddings-v5.1-omni-small",
+            "model_sha": "2fb374d5d4430a1c833808b40816cb72cd5eaa74",
+        },
+    },
 ]
 
 

@@ -286,15 +286,16 @@ class MMEBModel(nn.Module):
             extra_keys = {"texts", "images", "audios"}
             model_input = {k: v for k, v in input.items() if k not in extra_keys}
             dev = self.device
-            for k in ("input_ids", "attention_mask"):
-                if k in model_input and isinstance(model_input[k], torch.Tensor):
-                    model_input[k] = model_input[k].long().to(dev)
-            for k in ("pixel_values", "pixel_values_videos", "image_grid_thw", "video_grid_thw"):
-                if k in model_input and isinstance(model_input[k], torch.Tensor):
-                    model_input[k] = model_input[k].to(dev)
-            for k in ("input_features", "feature_attention_mask"):
-                if k in model_input and isinstance(model_input[k], torch.Tensor):
-                    model_input[k] = model_input[k].to(dev)
+            model_dtype = next(self.encoder.parameters()).dtype
+            for k, v in list(model_input.items()):
+                if not isinstance(v, torch.Tensor):
+                    continue
+                if k in ("input_ids", "attention_mask"):
+                    model_input[k] = v.long().to(dev)
+                elif k in ("pixel_values", "pixel_values_videos", "input_features"):
+                    model_input[k] = v.to(device=dev, dtype=model_dtype)
+                else:
+                    model_input[k] = v.to(dev)
             emb = self.encoder.embed(**model_input)
             return F.normalize(emb, p=2, dim=-1) if getattr(self, "normalize", False) else emb
 
@@ -848,7 +849,7 @@ class MMEBModel(nn.Module):
                 low_cpu_mem_usage=True,
                 config=config,
                 trust_remote_code=True,
-                default_task="retrieval",
+                default_task=getattr(model_args, "jina_task", None) or "retrieval",
             )
         elif model_args.model_backbone == PHI3V:
             config = AutoConfig.from_pretrained(model_args.model_name, trust_remote_code=True)

@@ -429,7 +429,7 @@ LamRA_QWEN2_5 = 'lamra_qwen25'  # QWEN2.5-VL
 COLPALI = 'colpali'  # PaliGemma-3B
 E5_V = 'e5_v'  # Llava_next
 E5_OMNI = 'e5_omni'  # Haon-Chen/e5-omni-7B (Qwen2.5-Omni-Thinker)
-JINA_OMNI = 'jina_omni'  # jinaai/jina-embeddings-v5-omni-small (Qwen3 custom)
+JINA_OMNI = 'jina_omni'  # jinaai/jina-embeddings-v5(.1)-omni-{nano,small}
 LCO_OMNI = 'lco_omni'  # LCO-Embedding/LCO-Embedding-Omni-7B (Qwen2.5-Omni-Thinker)
 MODEL2BACKBONE = {  # keys are from hf_config.model_type or manually added if not provided
     'phi3_v': PHI3V,
@@ -653,9 +653,20 @@ def load_processor(model_args, data_args=None):
         if tok is not None and hasattr(tok, "padding_side"):
             tok.padding_side = "left"
     elif model_args.model_backbone == JINA_OMNI:
-        from transformers import AutoProcessor
+        from transformers import AutoConfig, AutoProcessor
         processor_path = model_args.processor_name if model_args.processor_name else model_name_or_path
         processor = AutoProcessor.from_pretrained(processor_path, trust_remote_code=True)
+        tok = getattr(processor, "tokenizer", None)
+        if tok is not None:
+            tok.padding_side = "right"
+            cfg = AutoConfig.from_pretrained(processor_path, trust_remote_code=True)
+            if all(hasattr(cfg, a) for a in ("audio_start_token_id", "audio_token_id", "audio_end_token_id")):
+                processor._jina_omni_audio_tokens = (
+                    tok.convert_ids_to_tokens(int(cfg.audio_start_token_id)),
+                    tok.convert_ids_to_tokens(int(cfg.audio_token_id)),
+                    tok.convert_ids_to_tokens(int(cfg.audio_end_token_id)),
+                    int(cfg.audio_token_id),
+                )
     elif model_args.model_backbone == WAVE:
         _install_qwen_omni_warning_filters()
         processor_path = model_args.processor_name if model_args.processor_name else model_name_or_path
@@ -2095,6 +2106,68 @@ def NVOmni_process_fn(model_inputs: dict, processor, max_length=None):
     return inputs
 
 
+def JinaOmni_process_fn(model_inputs: dict, processor, max_length=None):
+    audios = model_inputs.get("audios", None)
+    if not audios or all(a is None for a in audios):
+        return NVOmni_process_fn(model_inputs, processor, max_length=max_length)
+
+    from transformers import WhisperFeatureExtractor
+
+    tok = processor.tokenizer
+    audio_toks = getattr(processor, "_jina_omni_audio_tokens", None)
+    if audio_toks is None:
+        vocab = tok.get_vocab()
+        start_tok = "<|audio_bos|>" if "<|audio_bos|>" in vocab else "<|audio_start|>"
+        end_tok = "<|audio_eos|>" if "<|audio_eos|>" in vocab else "<|audio_end|>"
+        pad_tok = "<|audio_pad|>"
+        audio_toks = (start_tok, pad_tok, end_tok, tok.convert_tokens_to_ids(pad_tok))
+    start_tok, pad_tok, end_tok, pad_id = audio_toks
+
+    sr = int(model_inputs.get("audio_sample_rate") or 16000)
+    feat_ext = getattr(processor, "_jina_whisper_fe", None)
+    if feat_ext is None:
+        feat_ext = WhisperFeatureExtractor(feature_size=128)
+        processor._jina_whisper_fe = feat_ext
+
+    texts = list(model_inputs.get("text", []) or [])
+    new_texts, audio_features, feature_masks = [], [], []
+    total_audio_tokens = 0
+    for idx, t in enumerate(texts):
+        aud = audios[idx] if idx < len(audios) else None
+        if aud is None:
+            new_texts.append(t)
+            continue
+        if isinstance(aud, torch.Tensor):
+            arr = aud.detach().cpu().float().numpy().reshape(-1)
+        else:
+            arr = np.asarray(aud, dtype=np.float32).reshape(-1)
+        if not np.isfinite(arr).all():
+            arr = np.nan_to_num(arr, nan=0.0, posinf=0.0, neginf=0.0)
+        peak = float(np.max(np.abs(arr))) if arr.size else 0.0
+        if peak > 1.0:
+            arr = arr / peak
+        a_in = feat_ext(arr, sampling_rate=sr, return_tensors="pt", padding="max_length", return_attention_mask=True)
+        fmask = a_in["attention_mask"]
+        aftercnn = (fmask.sum(-1) - 1) // 2 + 1
+        n_tok = int(((aftercnn - 2) // 2 + 1).item())
+        total_audio_tokens += n_tok
+        audio_features.append(a_in["input_features"])
+        feature_masks.append(fmask)
+        new_texts.append(f"{start_tok}{pad_tok * n_tok}{end_tok}{t or ''}")
+
+    forwarded = dict(model_inputs)
+    forwarded["text"] = new_texts
+    forwarded["audios"] = None
+    eff_max_len = max(int(max_length), 2048) if max_length is not None else None
+    inputs = NVOmni_process_fn(forwarded, processor, max_length=eff_max_len)
+    inputs["input_features"] = torch.cat(audio_features, dim=0)
+    inputs["feature_attention_mask"] = torch.cat(feature_masks, dim=0)
+    got_tokens = int((inputs["input_ids"] == pad_id).sum().item())
+    if got_tokens != total_audio_tokens:
+        raise ValueError(f"JinaOmni audio token mismatch: got {got_tokens}, expected {total_audio_tokens}")
+    return inputs
+
+
 def e5_v_prompt_template(text, add_video_token, add_image_token):
     llama3_template = '<|start_header_id|>user<|end_header_id|>\n\n{}<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\n \n'
     if text is not None and add_video_token is False and add_image_token is False:  # only text
@@ -2235,7 +2308,7 @@ process_vlm_inputs_fns = {
     NVOMNIEMBED: NVOmni_process_fn,
     WAVE: NVOmni_process_fn,
     E5_OMNI: E5Omni_process_fn,
-    JINA_OMNI: NVOmni_process_fn,
+    JINA_OMNI: JinaOmni_process_fn,
     LCO_OMNI: LCOOmni_process_fn,
     INTERNVIDEO2: InternVideo2_process_fn,
     GME: Gme_process_fn,
