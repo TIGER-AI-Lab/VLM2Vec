@@ -82,7 +82,7 @@ modality2dataset = {
         "ViDoRe_syntheticDocQA_artificial_intelligence", "ViDoRe_syntheticDocQA_energy", "ViDoRe_syntheticDocQA_government_reports", "ViDoRe_syntheticDocQA_healthcare_industry",
         "ViDoRe_esg_reports_human_labeled_v2", "ViDoRe_biomedical_lectures_v2_multilingual", "ViDoRe_economics_reports_v2_multilingual", "ViDoRe_esg_reports_v2_multilingual",
         "VisRAG_ArxivQA", "VisRAG_ChartQA", "VisRAG_MP-DocVQA", "VisRAG_SlideVQA", "VisRAG_InfoVQA", "VisRAG_PlotQA",
-        "ViDoSeek-page", "ViDoSeek-doc", "MMLongBench-page", "MMLongBench-doc"
+        "ViDoSeek-page-fixed", "ViDoSeek-doc", "MMLongBench-page-fixed", "MMLongBench-doc"
     ]
 }
 modality2metric = {
@@ -115,16 +115,18 @@ for experiment in EXPERIMENTS:
                 current_experiment_scores[modality][dataset_name] = "DIR_N/A"
             continue
 
-        for filename in os.listdir(modality_specific_result_dir):
+        filenames = set(os.listdir(modality_specific_result_dir))
+        for filename in filenames:
             if filename.endswith("_score.json"):
                 score_file_path = os.path.join(modality_specific_result_dir, filename)
-                dataset_name_from_file = None
-                for known_dataset in modality2dataset.get(modality, []):
-                    if filename == f"{known_dataset}_score.json":
-                        dataset_name_from_file = known_dataset
-                        break
+                dataset_name_from_file = filename.removesuffix("_score.json")
+                # Public eval omits "-fixed". Prefer the reproduction file when both exist.
+                if dataset_name_from_file in ("ViDoSeek-page", "MMLongBench-page"):
+                    dataset_name_from_file += "-fixed"
+                    if f"{dataset_name_from_file}_score.json" in filenames:
+                        continue
 
-                if dataset_name_from_file:
+                if dataset_name_from_file in current_experiment_scores[modality]:
                     try:
                         with open(score_file_path, "r") as f:
                             score_data = json.load(f)
@@ -139,7 +141,6 @@ for experiment in EXPERIMENTS:
     # --- Construct and Save the Final JSON Report ---
     final_metadata = experiment_metadata.copy()
     final_metadata['report_generated_date'] = datetime.now().isoformat()
-    current_experiment_scores['visdoc'] = {(f'{k}-fixed' if k in ['MMLongBench-page', 'ViDoSeek-page'] else k): v for k, v in current_experiment_scores['visdoc'].items()} # temp fix
     final_output = {
         "metadata": final_metadata,
         "metrics": current_experiment_scores
